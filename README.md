@@ -1,20 +1,60 @@
+# Shree Shyam Misthan Bhandar
 
-# New.Shree.Shyam.Misthan.Bhandhar
+![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Build-Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![JavaScript](https://img.shields.io/badge/Language-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
-# React + Vite
+An e-commerce website for a traditional Indian sweets business, built around product browsing, customer accounts, checkout and order management. It demonstrates a modular full-stack storefront rather than a static landing page.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Application workflows
 
-Currently, two official plugins are available:
+| Area | Pages and modules |
+| --- | --- |
+| Storefront | Home, product catalog, product details, about and contact |
+| Shopping | Wishlist, checkout and order tracking |
+| Account | Registration, login, password recovery and profile |
+| Administration | Admin login and admin dashboard |
+| Backend | API endpoint, server routes, models and services |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Architecture
 
-## React Compiler
+```mermaid
+flowchart LR
+    A[Customer storefront] --> B[React / Vite frontend]
+    C[Admin dashboard] --> B
+    B --> D[Application API]
+    D --> E[Server routes and services]
+    E --> F[Data models]
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Repository structure
 
-## Expanding the ESLint configuration
+- `src/pages/`: customer and administrator pages
+- `src/components/`: reusable UI components
+- `src/context/`: shared application state
+- `src/data/` and `src/utils/`: data and utility modules
+- `server/`: backend application, models, routes and services
+- `api/`: deployment API entry point
+- `public/`: static assets
+- `vercel.json`: deployment configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
->>>>>>> 52616d4 (Initial commit)
+## Local development
+
+```bash
+git clone https://github.com/shivam-sharma-BKBIET/New.Shree.Shyam.Misthan.Bhandar.git
+cd New.Shree.Shyam.Misthan.Bhandar
+npm install
+npm run dev
+```
+
+For backend-dependent features, install the server dependencies separately and configure the environment using `server/.env.example`. Run the server's documented package scripts. Keep credentials, customer data and API keys out of version control.
+
+## QA checklist
+
+- Browse the catalog and open a product detail page.
+- Check responsive layout and navigation.
+- Verify login, registration and form validation using test accounts.
+- Exercise wishlist, checkout and order tracking with a test order (not a real purchase).
+- Verify administrative access controls and error states in a development environment.
+
+## Author
+
+Shivam Sharma · [GitHub](https://github.com/shivam-sharma-BKBIET) · [LinkedIn](https://www.linkedin.com/in/shivam-sharma-91123127b/)
